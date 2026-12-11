@@ -1,8 +1,6 @@
 # Bazar da Sônia — Catálogo online
-
-**Autor do projeto:** Kaiky Yoshio Ono Marins  
-**Portfólio:** [kaikysec.vercel.app](https://kaikysec.vercel.app/)  
-**Demonstração:** [bazarsonia.netlify.app](https://bazarsonia.netlify.app/)  
+**GitHub:** [NullSpecterK](https://github.com/NullSpecterK)
+**Demonstração:** [bazarsonia.netlify.app](https://bazarsonia.netlify.app/)
 **Categoria:** Desenvolvimento web · Firebase · Aplicação comercial
 
 ## Visão geral
@@ -44,5 +42,3 @@ As regras do Firestore precisam ser validadas com usuários autorizados e não a
 - Integração de front-end com banco de dados em nuvem.
 - Separação de páginas públicas e administrativas.
 - Atenção à configuração e às regras de acesso aos dados.
-
-© 2026 Kaiky Yoshio Ono Marins.
