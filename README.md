@@ -1,6 +1,6 @@
 # Bazar da Sônia — Catálogo online
 **GitHub:** [NullSpecterK](https://github.com/NullSpecterK)
-**Demonstração:** [bazarsonia.netlify.app](https://bazarsonia.netlify.app/)
+**Demonstração:** indisponível no momento.
 **Categoria:** Desenvolvimento web · Firebase · Aplicação comercial
 
 ## Visão geral
@@ -27,7 +27,7 @@ O objetivo é facilitar a consulta de produtos em um catálogo online e separar 
 
 ## Como explorar o projeto
 
-1. Acesse a demonstração publicada.
+1. Veja a captura de tela do catálogo e consulte o guia de instalação.
 2. Consulte o código-fonte neste repositório.
 3. Leia o arquivo `GUIA-PASSO-A-PASSO.md` para instruções de configuração e operação.
 4. Revise `firestore.rules` antes de configurar um ambiente próprio.
