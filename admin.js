@@ -52,8 +52,17 @@ formLogin.addEventListener("submit", (e) => {
 
 btnSair.addEventListener("click", () => auth.signOut());
 
-auth.onAuthStateChanged((usuario) => {
+auth.onAuthStateChanged(async (usuario) => {
+  painelAdmin.style.display = "none";
   if (usuario) {
+    const token = await usuario.getIdTokenResult().catch(() => null);
+    if (auth.currentUser !== usuario) return;
+    if (token?.claims.admin !== true) {
+      loginErro.textContent = "Acesso administrativo necessário.";
+      loginErro.style.display = "block";
+      await auth.signOut();
+      return;
+    }
     loginBox.style.display = "none";
     painelAdmin.style.display = "block";
     carregarProdutos();
@@ -187,7 +196,7 @@ function carregarProdutos() {
         const item = document.createElement("div");
         item.className = "item-produto";
         item.innerHTML = `
-          <img src="${p.imagem || ''}" alt="">
+          <img src="${escaparTexto(p.imagem || '')}" alt="">
           <div class="item-info">
             <div class="item-nome">${escaparTexto(p.nome)}</div>
             <div class="item-preco">${formatarPrecoAdmin(p.preco)}</div>

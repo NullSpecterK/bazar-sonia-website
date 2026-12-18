@@ -50,7 +50,7 @@ db.collection("produtos")
         card.className = "produto-card";
         card.innerHTML = `
           ${produto.novo ? '<span class="produto-fita">novidade</span>' : ""}
-          <img class="produto-imagem" src="${produto.imagem || ''}" alt="${escapar(produto.nome)}" loading="lazy">
+          <img class="produto-imagem" src="${escapar(produto.imagem || '')}" alt="${escapar(produto.nome)}" loading="lazy">
           <div class="produto-info">
             <div class="produto-nome">${escapar(produto.nome)}</div>
             <span class="produto-preco">${formatarPreco(produto.preco)}</span>
