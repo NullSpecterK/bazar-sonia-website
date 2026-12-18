@@ -48,14 +48,7 @@ db.collection("produtos")
         const produto = doc.data();
         const card = document.createElement("div");
         card.className = "produto-card";
-        card.innerHTML = `
-          ${produto.novo ? '<span class="produto-fita">novidade</span>' : ""}
-          <img class="produto-imagem" src="${escapar(produto.imagem || '')}" alt="${escapar(produto.nome)}" loading="lazy">
-          <div class="produto-info">
-            <div class="produto-nome">${escapar(produto.nome)}</div>
-            <span class="produto-preco">${formatarPreco(produto.preco)}</span>
-          </div>
-        `;
+        exibirProduto(card,produto,formatarPreco(produto.preco));
         card.addEventListener("click", () => {
           window.open(montarLinkWhats(produto.nome), "_blank", "noopener");
         });
