@@ -52,8 +52,17 @@ formLogin.addEventListener("submit", (e) => {
 
 btnSair.addEventListener("click", () => auth.signOut());
 
-auth.onAuthStateChanged((usuario) => {
+auth.onAuthStateChanged(async (usuario) => {
+  painelAdmin.style.display = "none";
   if (usuario) {
+    const token = await usuario.getIdTokenResult().catch(() => null);
+    if (auth.currentUser !== usuario) return;
+    if (token?.claims.admin !== true) {
+      loginErro.textContent = "Acesso administrativo necessário.";
+      loginErro.style.display = "block";
+      await auth.signOut();
+      return;
+    }
     loginBox.style.display = "none";
     painelAdmin.style.display = "block";
     carregarProdutos();
@@ -186,17 +195,7 @@ function carregarProdutos() {
         const p = doc.data();
         const item = document.createElement("div");
         item.className = "item-produto";
-        item.innerHTML = `
-          <img src="${p.imagem || ''}" alt="">
-          <div class="item-info">
-            <div class="item-nome">${escaparTexto(p.nome)}</div>
-            <div class="item-preco">${formatarPrecoAdmin(p.preco)}</div>
-          </div>
-          <div class="item-acoes">
-            <button class="btn-icone" title="Editar" data-acao="editar" data-id="${doc.id}">✏️</button>
-            <button class="btn-icone excluir" title="Excluir" data-acao="excluir" data-id="${doc.id}">🗑️</button>
-          </div>
-        `;
+        exibirProduto(item,p,formatarPrecoAdmin(p.preco),doc.id);
         listaProdutos.appendChild(item);
       });
     },
@@ -229,7 +228,7 @@ listaProdutos.addEventListener("click", (e) => {
       campoNome.value = p.nome || "";
       campoPreco.value = p.preco || "";
       campoNovo.value = p.novo ? "sim" : "nao";
-      if (p.imagem) {
+      if (fotoLocal(p.imagem)) {
         previewImagem.src = p.imagem;
         previewImagem.style.display = "block";
         textoUpload.textContent = "📷 Toque para trocar a foto";

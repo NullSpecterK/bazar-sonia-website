@@ -1,3 +1,5 @@
+**Administração** — Antes de publicar, atribua a custom claim booleana admin=true somente à proprietária pelo Firebase Admin SDK em ambiente confiável. Renove a sessão e aplique firestore.rules. Login sozinho não concede escrita.
+
 # 🌸 Guia do Site — Bazar da Sônia
 
 Esse guia vai te levar do zero até o site no ar, em pé de igualdade com qualquer site profissional. Vai com calma, um passo por vez. Você não precisa saber programar — só seguir os cliques.

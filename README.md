@@ -1,3 +1,5 @@
+**Administração** — Antes de publicar, atribua a custom claim booleana admin=true somente à proprietária pelo Firebase Admin SDK em ambiente confiável. Renove a sessão e aplique firestore.rules. Login sozinho não concede escrita.
+
 # Bazar da Sônia — Catálogo online
 **GitHub:** [NullSpecterK](https://github.com/NullSpecterK)
 **Demonstração:** indisponível no momento.
@@ -42,3 +44,7 @@ As regras do Firestore precisam ser validadas com usuários autorizados e não a
 - Integração de front-end com banco de dados em nuvem.
 - Separação de páginas públicas e administrativas.
 - Atenção à configuração e às regras de acesso aos dados.
+
+## Captura do catálogo
+
+![Catálogo do Bazar da Sônia](bazar-da-sonia-print.png)
